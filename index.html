@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426"><title>HEAVY 609 AVIATOR ANALYSER</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#10253c;--muted:#9bb7c9;--pink:#ff557c;--green:#36d399;--line:#29415a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#071426,#0b1d32 60%,#10152d);color:#f5f8fc;font:16px system-ui,Arial,sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:20px 16px 44px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:2px;font-size:21px}.tag{font-size:11px;color:#071426;background:var(--green);padding:6px 10px;border-radius:20px;font-weight:800}
+h1{text-align:center;color:var(--pink);font-size:clamp(24px,6vw,36px);margin:22px 0 5px}.sub{text-align:center;color:var(--muted);margin:0 0 20px;font-size:13px}
+.card{background:rgba(16,37,60,.94);border:1px solid var(--line);border-radius:18px;padding:16px;margin:13px 0;box-shadow:0 10px 30px #0003}.hero{text-align:center;padding:24px 12px}.big{font-size:38px;font-weight:900;letter-spacing:1px}.muted{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.metric{background:#0b1c30;padding:13px;border-radius:12px}.metric strong{display:block;font-size:24px;margin-top:5px}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #47617a;background:#071426;color:white;font-size:16px}textarea{min-height:120px;resize:vertical;font-family:ui-monospace,monospace}
+button{border:0;border-radius:11px;padding:12px 15px;font-weight:800;cursor:pointer;background:var(--pink);color:white}button.secondary{background:#263e57}button.danger{background:#8d2f49}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.pill{background:#0b1c30;border:1px solid var(--line);padding:7px 10px;border-radius:20px;font-size:12px}
+.list{display:flex;flex-wrap:wrap;gap:7px}.item{padding:8px 10px;background:#0b1c30;border:1px solid var(--line);border-radius:9px;font-weight:700}.notice{border-left:3px solid #ffbf69;padding:10px 12px;color:#ffe1b5;background:#382c20;border-radius:7px;font-size:13px;line-height:1.45}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:11px;margin-top:22px}
+@media(max-width:430px){main{padding:16px 12px 32px}.big{font-size:32px}.row{flex-wrap:wrap}}
+</style></head><body><main>
+<div class="top"><div class="brand">HEAVY 609</div><div class="tag">ANALYSER · V1.1</div></div>
+<h1>AVIATOR PREDICTOR</h1><p class="sub">Bulk history entry · Statistics · Risk awareness</p>
+<section class="card hero"><div class="muted">LATEST RECORDED MULTIPLIER</div><div class="big" id="latest">--.--x</div><div class="muted" id="latestTime">No results entered yet</div><div class="pills"><span class="pill" id="countPill">0 rounds recorded</span><span class="pill">No live connection</span></div></section>
+<section class="grid">
+<div class="metric"><span class="muted">Average</span><strong id="avg">--</strong></div><div class="metric"><span class="muted">Median</span><strong id="median">--</strong></div>
+<div class="metric"><span class="muted">Below 2x</span><strong id="low">0</strong></div><div class="metric"><span class="muted">2x or higher</span><strong id="high">0</strong></div></section>
+<section class="card"><h3 style="margin:0 0 10px">Add many results at once</h3>
+<label for="bulk">Paste multipliers separated by commas, spaces or new lines. Example: 1.25, 2.40, 1.08</label>
+<textarea id="bulk">1.00, 1.70, 8.98, 4.13, 1.37, 1.42, 1.03, 1.12, 8.01,
+1.82, 2.33, 1.80, 12.31, 98.75, 1.60, 90.64, 1.19,
+1.88, 3.01, 2.61, 2.29, 9.32, 2.98, 3.05, 23.37</textarea>
+<div class="row" style="margin-top:10px"><button id="bulkAdd">IMPORT ALL RESULTS</button><button class="secondary" id="clearText">CLEAR TEXT</button></div>
+<p class="muted">The text box is prefilled with the 25 multipliers visible in your Betway screenshot. Check them before importing. Import adds them to your current history.</p>
+</section>
+<section class="card"><h3 style="margin:0 0 12px">Add one result</h3><label for="multiplier">Completed round multiplier</label><div class="row"><input id="multiplier" type="number" inputmode="decimal" min="1" max="100000" step="0.01" placeholder="e.g. 1.75"><button id="add">ADD RESULT</button></div></section>
+<section class="card"><h3 style="margin:0 0 12px">Recent recorded results</h3><div class="list" id="history"><span class="muted">Your entries will appear here.</span></div></section>
+<section class="card"><div class="row"><h3 style="margin:0">History log</h3><button class="secondary" id="export">EXPORT CSV</button></div><div style="overflow:auto;margin-top:10px"><table><thead><tr><th>#</th><th>Multiplier</th><th>Recorded</th></tr></thead><tbody id="rows"><tr><td colspan="3" class="muted">No entries yet</td></tr></tbody></table></div><div class="row" style="margin-top:12px"><button class="danger" id="clear">CLEAR HISTORY</button><button class="secondary" id="undo">UNDO LAST</button></div></section>
+<section class="card"><h3 style="margin:0 0 10px">Important risk notice</h3><div class="notice">This app does not predict or know the next Aviator result. Past multipliers do not determine the next round. Statistics describe recorded history only. Never stake money you cannot afford to lose.</div></section>
+<footer>HEAVY 609 · Version 1.1 · Manual mode · No guaranteed signals</footer></main>
+<script>
+const KEY='heavy609_aviator_results_v1';let results=[];try{results=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){results=[]}
+const $=id=>document.getElementById(id),fmt=n=>Number(n).toFixed(2)+'x';
+function save(){localStorage.setItem(KEY,JSON.stringify(results));render()}
+function render(){const n=results.length,vals=results.map(x=>x.value);$('countPill').textContent=n+' rounds recorded';$('latest').textContent=n?fmt(vals[n-1]):'--.--x';$('latestTime').textContent=n?'Recorded '+new Date(results[n-1].time).toLocaleString():'No results entered yet';
+if(n){const s=[...vals].sort((a,b)=>a-b),m=Math.floor(n/2);$('avg').textContent=fmt(vals.reduce((a,b)=>a+b,0)/n);$('median').textContent=fmt(n%2?s[m]:(s[m-1]+s[m])/2)}else{$('avg').textContent='--';$('median').textContent='--'}
+$('low').textContent=vals.filter(v=>v<2).length;$('high').textContent=vals.filter(v=>v>=2).length;
+$('history').innerHTML=n?vals.slice(-30).reverse().map(v=>'<span class="item">'+fmt(v)+'</span>').join(''):'<span class="muted">Your entries will appear here.</span>';
+$('rows').innerHTML=n?[...results].reverse().map((x,i)=>'<tr><td>'+(n-i)+'</td><td><b>'+fmt(x.value)+'</b></td><td>'+new Date(x.time).toLocaleString()+'</td></tr>').join(''):'<tr><td colspan="3" class="muted">No entries yet</td></tr>'}
+function addOne(v){results.push({value:Math.round(v*100)/100,time:new Date().toISOString()})}
+$('bulkAdd').addEventListener('click',()=>{const raw=$('bulk').value.trim();if(!raw){alert('Paste at least one completed multiplier.');return}
+const tokens=raw.split(/[,\s;]+/).filter(Boolean),nums=tokens.map(t=>Number(t.replace(/x$/i,'')));
+if(nums.some(v=>!Number.isFinite(v)||v<1||v>100000)){alert('One or more entries are invalid. Use numbers of 1.00 or higher, such as 1.25x. Nothing was imported.');return}
+if(!confirm('Import '+nums.length+' completed results? They will be added in the order entered.'))return;
+nums.forEach(addOne);save();alert('Imported '+nums.length+' results successfully.')});
+$('clearText').addEventListener('click',()=>$('bulk').value='');
+$('add').addEventListener('click',()=>{const v=Number($('multiplier').value);if(!Number.isFinite(v)||v<1||v>100000){alert('Enter a valid completed multiplier of 1.00 or higher.');return}addOne(v);$('multiplier').value='';save()});
+$('multiplier').addEventListener('keydown',e=>{if(e.key==='Enter')$('add').click()});
+$('undo').addEventListener('click',()=>{if(results.length){results.pop();save()}});
+$('clear').addEventListener('click',()=>{if(confirm('Delete all saved results on this device?')){results=[];save()}});
+$('export').addEventListener('click',()=>{if(!results.length){alert('No history to export yet.');return}const csv='number,multiplier,recorded_at\n'+results.map((x,i)=>`${i+1},${x.value},${x.time}`).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='heavy609-aviator-history.csv';a.click();URL.revokeObjectURL(a.href)});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});render();
+</script></body></html>

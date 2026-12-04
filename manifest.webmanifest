@@ -1,0 +1,9 @@
+{
+  "name": "HEAVY 609 AVIATOR ANALYSER",
+  "short_name": "HEAVY 609",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#071426",
+  "theme_color": "#071426",
+  "description": "Manual Aviator history tracker and statistics"
+}
